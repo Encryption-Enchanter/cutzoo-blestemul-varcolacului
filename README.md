@@ -12,7 +12,9 @@ Radu is cursed to turn into a werewolf, and his wife, Sofia, has been kidnapped 
 
 ## How to play
 
-Open `index.html` in your browser — works with keyboard and on mobile, with touch buttons.
+▶️ **Play it live:** https://encryption-enchanter.github.io/cutzoo-blestemul-varcolacului/
+
+No install, no account — it runs right in your browser, with keyboard and on mobile (touch buttons). Prefer offline? Download `index.html` from this repo and open it in any browser.
 
 - Move: ← → or A/D
 - Jump: ↑ or W
