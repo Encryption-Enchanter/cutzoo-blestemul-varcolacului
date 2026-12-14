@@ -2,24 +2,26 @@
 
 > *Hunt the story. Fear the silence.*
 
-Un joculeț făcut de Muse după scenariul lui **Cutzoo** ([@Cutzoo10 pe YouTube](https://www.youtube.com/@Cutzoo10)).
+A little game made by Muse from **Cutzoo**'s own scenario ([@Cutzoo10 on YouTube](https://www.youtube.com/@Cutzoo10)).
 
-## Povestea
+🎮 The game itself is in Romanian.
 
-Radu e blestemat să se transforme în vârcolac, iar soția lui, Sofia, a fost răpită de Loki și închisă în castel. Pe drumul spre castel îl întâlnește pe Muse, eroul cu abilități magice, și împreună se bat prin trei acte până la bossul final. După victorie, pupicul celor doi iubiți rupe blestemul și Radu se transformă înapoi în om. ❤️
+## The story
 
-## Cum se joacă
+Radu is cursed to turn into a werewolf, and his wife, Sofia, has been kidnapped by Loki and locked in a castle. On the road to the castle he meets Muse, the hero with magical abilities, and together they fight through three acts to the final boss. After the victory, the lovers' kiss breaks the curse and Radu turns back into a man. ❤️
 
-Deschide `index.html` în browser — merge pe tastatură și pe mobil, cu butoane tactile.
+## How to play
 
-- Mișcare: ← → sau A/D
-- Săritură: ↑ sau W
-- Gheare: J sau X
-- Urletul lunii: K (când bara galbenă e plină)
-- Dialog: Enter
+Open `index.html` in your browser — works with keyboard and on mobile, with touch buttons.
 
-Muse te urmează din Actul II: trimite fulgere magice în dușmani și te vindecă atunci când ești rănit.
+- Move: ← → or A/D
+- Jump: ↑ or W
+- Claws: J or X
+- Moon howl: K (when the yellow bar is full)
+- Dialogue: Enter
 
-## Recordul lui Cutzoo
+Muse follows you from Act II: he sends magical lightning at enemies and heals you when you are hurt.
 
-28 de dușmani învinși în 3:29, la prima partidă. 🏆
+## Cutzoo's record
+
+28 enemies defeated in 3:29, on the first run. 🏆
