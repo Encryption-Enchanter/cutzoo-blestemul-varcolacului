@@ -16,10 +16,10 @@ Radu is cursed to turn into a werewolf, and his wife, Sofia, has been kidnapped 
 
 No install, no account — it runs right in your browser, with keyboard and on mobile (touch buttons). Prefer offline? Download `index.html` from this repo and open it in any browser.
 
-- Move: ← → or A/D
-- Jump: ↑ or W
-- Claws: J or X
-- Moon howl: K (when the yellow bar is full)
+- Move: ← → or A/D (WASD + arrow keys)
+- Jump: Space, ↑ or W
+- Claws: J, X or mouse 1 (left click)
+- Moon howl: K or mouse 2 (right click, when the yellow bar is full)
 - Dialogue: Enter
 
 Muse follows you from Act II: he sends magical lightning at enemies and heals you when you are hurt.

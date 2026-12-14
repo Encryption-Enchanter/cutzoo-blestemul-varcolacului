@@ -60,15 +60,15 @@
       .overlay {
         position: absolute; inset: 0; display: flex; flex-direction: column;
         align-items: center; justify-content: flex-end; text-align: center;
-        padding: 18px; gap: 10px;
+        padding: 14px; gap: 8px;
       }
-      .overlay.center { justify-content: center; background: rgba(4,3,8,.72); }
+      .overlay.center { justify-content: flex-start; padding-top: 26px; background: rgba(4,3,8,.55); }
       .overlay h2 {
         font-family: "Cinzel", serif; font-weight: 800; margin: 0;
-        font-size: clamp(1.4rem, 4.6vw, 2.3rem); letter-spacing: .03em;
+        font-size: clamp(1.25rem, 4vw, 2rem); letter-spacing: .03em;
         text-shadow: 0 2px 18px #000;
       }
-      .overlay p { margin: 0; max-width: 560px; color: #efe6d2; text-shadow: 0 1px 10px #000; font-size: clamp(.92rem, 2.6vw, 1.05rem); }
+      .overlay p { margin: 0; max-width: 520px; color: #efe6d2; text-shadow: 0 1px 10px #000; font-size: clamp(.88rem, 2.4vw, 1rem); line-height: 1.4; }
       .btn {
         border: 0; border-radius: 10px; padding: 12px 26px;
         font-family: "Cinzel", serif; font-weight: 800; letter-spacing: .05em;
@@ -89,7 +89,7 @@
         display: flex; justify-content: space-between; align-items: flex-start;
         padding: 10px 12px; pointer-events: none; gap: 10px;
       }
-      .hud .box { background: rgba(5,4,10,.66); border: 1px solid rgba(255,255,255,.09); border-radius: 10px; padding: 7px 10px; min-width: 180px; }
+      .hud .box { background: rgba(5,4,10,.66); border: 1px solid rgba(255,255,255,.09); border-radius: 10px; padding: 6px 9px; min-width: 158px; }
       .hud .lbl { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-dim); font-family: "Cinzel", serif; }
       .bar { height: 12px; border-radius: 6px; background: #241f33; overflow: hidden; margin-top: 4px; }
       .bar > div { height: 100%; width: 100%; transition: width .18s ease; }
@@ -98,19 +98,28 @@
       .hud .right { text-align: right; min-width: 0; }
       #actLabel { font-family: "Cinzel", serif; font-weight: 700; font-size: .92rem; }
       #foesLabel { color: var(--ink-dim); font-size: .85rem; }
-      #bossBox { position: absolute; left: 50%; transform: translateX(-50%); bottom: 10px; width: min(520px, 82%); }
+      #bossBox { position: absolute; left: 50%; transform: translateX(-50%); top: 78px; width: min(440px, 58%); z-index: 3; }
       #bossFill { background: linear-gradient(90deg, #2fae4e, var(--green)); }
 
       /* ---------- Dialogue ---------- */
       .dialogue {
-        position: absolute; left: 12px; right: 12px; bottom: 12px;
+        position: absolute; left: 50%; transform: translateX(-50%); top: 10px; bottom: auto;
+        width: min(640px, calc(100% - 24px)); z-index: 5;
+        display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px; align-items: center;
         background: rgba(8,6,14,.92); border: 1px solid var(--line);
         border-left: 4px solid var(--orange); border-radius: 12px;
-        padding: 13px 16px 11px; text-align: left;
+        padding: 8px 12px; text-align: left;
       }
-      .dialogue .who { font-family: "Cinzel", serif; font-weight: 800; font-size: .86rem; letter-spacing: .06em; margin-bottom: 4px; }
-      .dialogue .what { font-size: clamp(.95rem, 2.7vw, 1.08rem); line-height: 1.45; min-height: 2.6em; }
-      .dialogue .next { text-align: right; color: var(--orange); font-size: .85rem; margin-top: 2px; }
+      .dialogue .who { grid-column: 1; font-family: "Cinzel", serif; font-weight: 800; font-size: .76rem; letter-spacing: .06em; margin-bottom: 2px; }
+      .dialogue .what { grid-column: 1; font-size: clamp(.86rem, 2.2vw, .98rem); line-height: 1.32; }
+      .dialogue .next { grid-column: 1; color: var(--orange); font-size: .72rem; margin-top: 2px; }
+      #dlgBtn { grid-column: 2; grid-row: 1 / span 3; min-height: 38px; padding: 8px 14px; white-space: nowrap; }
+      @media (max-width: 600px) {
+        .dialogue { top: 8px; width: calc(100% - 16px); padding: 7px 10px; }
+        .dialogue .what { font-size: .84rem; }
+        .hud .box { min-width: 126px; }
+        #bossBox { top: 72px; width: 72%; }
+      }
       .who.radu { color: var(--orange); } .who.muse { color: var(--violet); }
       .who.loki { color: var(--green); } .who.sofia { color: #ff8fab; }
       .who.narator { color: var(--ink-dim); }
@@ -166,7 +175,7 @@
           <div class="box">
             <div class="lbl">Radu · Vârcolac</div>
             <div class="bar"><div id="hpFill"></div></div>
-            <div class="lbl" style="margin-top:6px;">Furia lunii (urlet: K)</div>
+            <div class="lbl" style="margin-top:6px;">Furia lunii (K / mouse 2)</div>
             <div class="bar"><div id="moonFill"></div></div>
           </div>
           <div class="box right">
@@ -195,7 +204,7 @@
           <div class="who narator" id="dlgWho">Narator</div>
           <div class="what" id="dlgWhat"></div>
           <div class="next">Apasă Enter, click sau butonul ▸</div>
-          <button class="btn" id="dlgBtn" type="button" style="width:100%;margin-top:8px;">Continuă ▸</button>
+          <button class="btn" id="dlgBtn" type="button">Continuă ▸</button>
         </div>
       </div>
 
@@ -213,10 +222,10 @@
 
       <div class="help">
         <b>Cum se joacă:</b>
-        mișcare <span class="k">←</span> <span class="k">→</span> sau <span class="k">A</span>/<span class="k">D</span> ·
-        săritură <span class="k">↑</span> / <span class="k">W</span> ·
-        gheare <span class="k">J</span> sau <span class="k">X</span> ·
-        urletul lunii <span class="k">K</span> (când bara galbenă e plină — lovește toți dușmanii de pe ecran) ·
+        mișcare <span class="k">←</span> <span class="k">→</span> sau <span class="k">A</span>/<span class="k">D</span> (WASD + săgeți) ·
+        săritură <span class="k">Space</span> / <span class="k">↑</span> / <span class="k">W</span> ·
+        gheare <span class="k">J</span> / <span class="k">X</span> sau <span class="k">mouse 1</span> (click stânga) ·
+        urletul lunii <span class="k">K</span> sau <span class="k">mouse 2</span> (click dreapta, când bara galbenă e plină — lovește toți dușmanii de pe ecran) ·
         dialog <span class="k">Enter</span>.
         Muse te urmează din Actul II: trimite fulgere magice în dușmani și te vindecă atunci când ești rănit.
       </div>
@@ -469,6 +478,19 @@
       }
       bindTouch("tLeft", "arrowleft"); bindTouch("tRight", "arrowright");
       bindTouch("tJump", "arrowup"); bindTouch("tAtk", "j"); bindTouch("tHowl", "k");
+      // Mouse: 1 (stânga) = gheare, 2 (dreapta) = urletul lunii; Space sare (mai sus).
+      var stageEl = document.getElementById("stage");
+      stageEl.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+      cv.addEventListener("mousedown", function (e) {
+        if (state !== "play") return;
+        if (e.button === 0) { e.preventDefault(); keys["j"] = true; atkBuf = 0.18; }
+        else if (e.button === 2) { e.preventDefault(); keys["k"] = true; }
+      });
+      window.addEventListener("mouseup", function (e) {
+        if (e.button === 0) keys["j"] = false;
+        else if (e.button === 2) keys["k"] = false;
+      });
+      window.addEventListener("blur", function () { keys["j"] = false; keys["k"] = false; });
 
       // ================= Update =================
       function update(dt) {
